@@ -42,250 +42,185 @@
       margin-bottom: 20px;
       color: #91b4ff;
       opacity: 0.85;
+      word-break: break-word;
     }
 
     textarea {
       width: 100%;
-      height: 170px;
+      height: 160px;
       resize: none;
       border-radius: 14px;
       border: 1px solid #5b78ff;
       background: #0a1020;
       color: #e6efff;
-      padding: 16px;
-      font-size: 1rem;
+      padding: 14px;
       box-sizing: border-box;
+      margin-bottom: 12px;
       outline: none;
-      margin-bottom: 16px;
-    }
-
-    textarea:focus {
-      box-shadow: 0 0 15px rgba(91,120,255,0.6);
     }
 
     .buttons {
       display: flex;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 10px;
       flex-wrap: wrap;
+      margin-bottom: 10px;
     }
 
     button {
       flex: 1;
       min-width: 140px;
+      padding: 12px;
       border: none;
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #375dff, #6a42ff);
       color: white;
-      font-size: 1rem;
       font-weight: bold;
       cursor: pointer;
-      transition: 0.2s;
     }
 
     button:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 0 20px rgba(106,66,255,0.7);
+      transform: translateY(-2px);
     }
 
     .info {
       background: rgba(30,40,80,0.45);
       border-left: 4px solid #6e89ff;
-      padding: 12px;
-      border-radius: 12px;
-      line-height: 1.5;
-      font-size: 0.95rem;
-    }
-
-    .glow {
-      position: fixed;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(100,120,255,0.18), transparent 70%);
-      pointer-events: none;
-      animation: float 9s infinite ease-in-out alternate;
-    }
-
-    .g1 {
-      top: -150px;
-      left: -100px;
-    }
-
-    .g2 {
-      bottom: -150px;
-      right: -100px;
-      animation-delay: 3s;
-    }
-
-    @keyframes float {
-      from {
-        transform: translateY(0px) translateX(0px);
-      }
-      to {
-        transform: translateY(40px) translateX(30px);
-      }
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
-  <div class="glow g1"></div>
-  <div class="glow g2"></div>
 
-  <div class="panel">
-    <h1>XGB-249 TRANSLATOR</h1>
-    <div class="subtitle">꜒ꔋܠܠ̗̐ꔋ𝈑̒̈̐ܠ⌐̖̍ ꜒̗̐⌐̖̍꜒⌐̒̈꜒̐⌐̖̍ ⵤ̗̐̎լ̖꜒𝈑̒̈̐ܠ⌐̖̍∧̎̕ ⵤ̗̐̎ⵤⲯլ̖</div>
+<div class="panel">
+  <h1>XGB-249 TRANSLATOR</h1>
+  <div class="subtitle">꜒ꔋܠܠ̗̐ꔋ𝈑̒̈̐ܠ⌐̖̍ ꜒̗̐⌐̖̍꜒⌐̒̈꜒̐⌐̖̍ ⵤ̗̐̎լ̖꜒𝈑̒̈̐ܠ⌐̖̍∧̎̕ ⵤ̗̐̎ⵤⲯլ̖</div>
 
-    <textarea id="input" placeholder="Enter text to translate..."></textarea>
+  <textarea id="input" placeholder="Enter text..."></textarea>
 
-    <div class="buttons">
-      <button onclick="translateText()">Translate ➜ XGB-249</button>
-      <button onclick="decodeText()">Decode ➜ Normal</button>
-      <button onclick="copyOutput()">Copy Output</button>
-    </div>
-
-    <textarea id="output" placeholder="Translation output..." readonly></textarea>
-
-    <div class="info">
-      Mapping Core: <strong>ܠ⌐𝈿𝈑꜒∧ꔋⲯⵤլ</strong><br>
-      Any alphabet index beyond the 10th character activates XOR-pattern mutation using stacked diacritics on XGB-249 glyphs.
-    </div>
+  <div class="buttons">
+    <button onclick="translateText()">Encode</button>
+    <button onclick="decodeText()">Decode</button>
+    <button onclick="copyOutput()">Copy</button>
+    <button onclick="generateApiLink()">API Link</button>
   </div>
 
-  <script>
-    const symbols = ['ܠ','⌐','𝈿','𝈑','꜒','∧','ꔋ','ⲯ','ⵤ','լ'];
-    const diacritics = ['̇','̈','̊','̋','̌','̍','̎','̏','̐','̑','̒','̓','̔','̕','̖','̗'];
-    const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+  <textarea id="apiLink" placeholder="API link" readonly></textarea>
+  <textarea id="output" placeholder="Output" readonly></textarea>
 
-    function xorPattern(char, index) {
-      const base = symbols[index % symbols.length];
+  <div class="info">
+    Mapping Core: ܠ⌐𝈿𝈑꜒∧ꔋⲯⵤլ
+  </div>
+</div>
 
-      const xor = char.charCodeAt(0) ^ ((index * 17) ^ 249);
-      const layers = (xor % 3) + 1;
+<script>
+const symbols = ['ܠ','⌐','𝈿','𝈑','꜒','∧','ꔋ','ⲯ','ⵤ','լ'];
+const diacritics = ['̇','̈','̊','̋','̌','̍','̎','̏','̐','̑','̒','̓','̔','̕','̖','̗'];
+const alphabet = 'abcdefghijklmnopqrstuvwxyz';
 
-      let stack = '';
+function xorPattern(char, index) {
+  const base = symbols[index % symbols.length];
+  const xor = char.charCodeAt(0) ^ ((index * 17) ^ 249);
+  const layers = (xor % 3) + 1;
+  let stack = '';
+  for (let i = 0; i < layers; i++) {
+    stack += diacritics[(xor + i * 7) % diacritics.length];
+  }
+  return base + stack;
+}
 
-      for (let i = 0; i < layers; i++) {
-        stack += diacritics[(xor + i * 7) % diacritics.length];
-      }
-
-      return base + stack;
-    }
-
-    function reverseXor(token) {
-      const chars = Array.from(token);
-      const base = chars[0];
-      const marks = chars.slice(1);
-
-      const baseIndex = symbols.indexOf(base);
-
-      if (baseIndex === -1 || marks.length === 0) {
-        return token;
-      }
-
-      for (let i = 10; i < 26; i++) {
-        const xor = alphabet[i].charCodeAt(0) ^ ((i * 17) ^ 249);
-        const layers = (xor % 3) + 1;
-
-        let expected = '';
-
-        for (let j = 0; j < layers; j++) {
-          expected += diacritics[(xor + j * 7) % diacritics.length];
-        }
-
-        if ((i % symbols.length) === baseIndex && expected === marks.join('')) {
-          return alphabet[i];
-        }
-      }
-
-      return token;
-    }
 function encodeChar(char) {
-      const lower = char.toLowerCase();
-      const idx = alphabet.indexOf(lower);
+  const idx = alphabet.indexOf(char.toLowerCase());
+  if (idx === -1) return char;
+  if (idx < 10) return symbols[idx];
+  return xorPattern(char, idx);
+}
 
-      if (idx === -1) {
-        return char;
-      }
+function reverseXor(token) {
+  const chars = Array.from(token);
+  const base = chars[0];
+  const marks = chars.slice(1).join('');
+  const baseIndex = symbols.indexOf(base);
+  if (baseIndex === -1) return token;
 
-      if (idx < 10) {
-        return symbols[idx];
-      }
-
-      return xorPattern(lower, idx);
+  for (let i = 10; i < 26; i++) {
+    const xor = alphabet[i].charCodeAt(0) ^ ((i * 17) ^ 249);
+    const layers = (xor % 3) + 1;
+    let expected = '';
+    for (let j = 0; j < layers; j++) {
+      expected += diacritics[(xor + j * 7) % diacritics.length];
     }
+    if ((i % symbols.length) === baseIndex && expected === marks) return alphabet[i];
+  }
+  return token;
+}
 
-    function decodeToken(token) {
-      const symIndex = symbols.indexOf(token);
-
-      if (symIndex !== -1) {
-        return alphabet[symIndex];
+function tokenize(str) {
+  const chars = Array.from(str);
+  const parts = [];
+  for (let i = 0; i < chars.length; i++) {
+    const c = chars[i];
+    if (symbols.includes(c)) {
+      let combined = c;
+      let j = i + 1;
+      while (j < chars.length && diacritics.includes(chars[j])) {
+        combined += chars[j]; j++;
       }
+      parts.push(combined);
+      i = j - 1;
+    } else parts.push(c);
+  }
+  return parts;
+}
 
-      if (token.length >= 2) {
-        return reverseXor(token);
-      }
+function translateText() {
+  const input = document.getElementById('input').value;
+  const rev = Array.from(input).reverse().join('');
+  let out = '';
+  for (const c of rev) out += encodeChar(c);
+  document.getElementById('output').value = out;
+}
 
-      return token;
-    }
+function decodeText() {
+  const input = document.getElementById('input').value;
+  const tokens = tokenize(input);
+  let out = '';
+  for (const t of tokens) out += (t.length > 1 ? reverseXor(t) : decodeSingle(t));
+  document.getElementById('output').value = Array.from(out).reverse().join('');
+}
 
-    function tokenize(str) {
-      const chars = Array.from(str);
-      const parts = [];
+function decodeSingle(t){
+  const i = symbols.indexOf(t);
+  return i !== -1 ? alphabet[i] : t;
+}
 
-      for (let i = 0; i < chars.length; i++) {
-        const current = chars[i];
-        const next = chars[i + 1] || '';
+function copyOutput() {
+  const o = document.getElementById('output');
+  o.select(); document.execCommand('copy');
+}
 
-        if (symbols.includes(current)) {
-          let combined = current;
-          let j = i + 1;
+function generateApiLink() {
+  const input = document.getElementById('input').value;
+  const url = `${location.origin}${location.pathname}?encode=${encodeURIComponent(input)}`;
+  document.getElementById('apiLink').value = url;
+}
 
-          while (j < chars.length && diacritics.includes(chars[j])) {
-            combined += chars[j];
-            j++;
-          }
+window.onload = () => {
+  const p = new URLSearchParams(location.search);
+  if (p.has('encode')) {
+    const val = p.get('encode');
+    document.getElementById('input').style.display='none';
+    document.querySelector('.buttons').style.display='none';
+    document.getElementById('apiLink').style.display='none';
+    document.querySelector('.info').style.display='none';
+    document.querySelector('.subtitle').style.display='none';
+    document.getElementById('input').value = val;
+    translateText();
+    document.getElementById('output').style.height='70vh';
+  }
+};
+</script>
 
-          parts.push(combined);
-          i = j - 1;
-        } else {
-          parts.push(current);
-        }
-      }
-
-      return parts;
-    }
-
-    function translateText() {
-      const input = document.getElementById('input').value;
-      const reversed = Array.from(input).reverse().join('');
-      let result = '';
-
-      for (const ch of reversed) {
-        result += encodeChar(ch);
-      }
-
-      document.getElementById('output').value = result;
-    }
-
-    function decodeText() {
-      const input = document.getElementById('input').value;
-      const tokens = tokenize(input);
-      let decoded = '';
-
-      for (const token of tokens) {
-        decoded += decodeToken(token);
-      }
-
-      decoded = Array.from(decoded).reverse().join('');
-      document.getElementById('output').value = decoded;
-    }
-
-    function copyOutput() {
-      const output = document.getElementById('output');
-      output.select();
-      document.execCommand('copy');
-    }
-  </script>
 </body>
 </html>
